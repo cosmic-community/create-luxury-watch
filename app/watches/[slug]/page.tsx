@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getWatch, getWatches, getReviews } from '@/lib/cosmic'
+import { markdownToHtml, markdownToPlainText } from '@/lib/markdown'
 import type { Review, Watch } from '@/types'
 import WatchGallery from '@/components/WatchGallery'
 import ReviewCard from '@/components/ReviewCard'
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: name,
-    description: watch.metadata?.description || `Discover the ${name}.`,
+    description: markdownToPlainText(watch.metadata?.description) || `Discover the ${name}.`,
   }
 }
 
@@ -55,6 +56,7 @@ export default async function WatchDetailPage({ params }: PageProps) {
   const name = watch.metadata?.name || watch.title
   const collection = watch.metadata?.collection
   const inStock = watch.metadata?.in_stock !== false
+  const descriptionHtml = markdownToHtml(watch.metadata?.description)
 
   const galleryImages = [
     ...(watch.metadata?.featured_image ? [watch.metadata.featured_image] : []),
@@ -119,8 +121,11 @@ export default async function WatchDetailPage({ params }: PageProps) {
               </span>
             </div>
 
-            {watch.metadata?.description ? (
-              <p className="mt-8 leading-relaxed text-neutral-600">{watch.metadata.description}</p>
+            {descriptionHtml ? (
+              <div
+                className="prose prose-neutral mt-8 max-w-none leading-relaxed text-neutral-600 prose-headings:font-serif prose-headings:font-normal prose-headings:text-neutral-900 prose-h2:mt-8 prose-h2:text-xl prose-h3:mt-6 prose-h3:text-lg prose-p:text-neutral-600 prose-a:text-neutral-900 prose-strong:font-medium prose-strong:text-neutral-900 prose-blockquote:border-l-gold prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:text-neutral-500 prose-li:text-neutral-600 prose-hr:border-neutral-200"
+                dangerouslySetInnerHTML={{ __html: descriptionHtml }}
+              />
             ) : null}
 
             {presentSpecs.length > 0 ? (
