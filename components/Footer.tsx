@@ -42,6 +42,16 @@ export default function Footer() {
                   Reviews
                 </Link>
               </li>
+              <li>
+                <a
+                  href="https://www.cosmicjs.com/community/projects/create-luxury-watch"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ivory/70 hover:text-gold transition-colors"
+                >
+                  Clone this project
+                </a>
+              </li>
             </ul>
           </div>
         </div>
