@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 py-16">
         <div className="grid md:grid-cols-4 gap-12">
           <div className="md:col-span-2">
-            <h3 className="font-serif text-xl tracking-widest uppercase mb-4">Create Luxury Watch</h3>
+            <h3 className="font-serif text-xl tracking-widest uppercase mb-4">Maison Vireaux</h3>
             <p className="text-ivory/60 max-w-sm leading-relaxed">
               An editorial destination for luxury timepieces, crafted for collectors and
               connoisseurs of fine horology.
@@ -56,7 +56,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-ivory/10 mt-12 pt-8 text-sm text-ivory/40 text-center">
-          &copy; {year} Create Luxury Watch. All rights reserved.
+          &copy; {year} Maison Vireaux. All rights reserved.
         </div>
       </div>
     </footer>

@@ -5,7 +5,7 @@ import Footer from '@/components/Footer'
 import CosmicBadge from '@/components/CosmicBadge'
 
 export const metadata: Metadata = {
-  title: 'Create Luxury Watch | Timeless Craftsmanship',
+  title: 'Maison Vireaux | Timeless Craftsmanship',
   description:
     'An editorial destination for luxury timepieces — explore collections, watches, and customer reviews.',
 }
