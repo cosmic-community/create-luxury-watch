@@ -119,8 +119,11 @@ export function markdownToHtml(markdown?: string): string {
     const heading = line.match(/^(#{1,6})\s+(.*)$/)
     if (heading) {
       flushAll()
-      const level = heading[1].length
-      const text = renderInline(heading[2].trim())
+      // Capture groups are typed `string | undefined` under
+      // noUncheckedIndexedAccess, so fall back explicitly.
+      const hashes = heading[1] ?? '#'
+      const level = Math.min(Math.max(hashes.length, 1), 6)
+      const text = renderInline((heading[2] ?? '').trim())
       html.push(`<h${level}>${text}</h${level}>`)
       continue
     }
@@ -130,7 +133,7 @@ export function markdownToHtml(markdown?: string): string {
     if (quote) {
       flushParagraph()
       flushList()
-      quoteLines.push(quote[1])
+      quoteLines.push(quote[1] ?? '')
       continue
     }
 
@@ -143,7 +146,7 @@ export function markdownToHtml(markdown?: string): string {
         flushList()
         listType = 'ol'
       }
-      listItems.push(ordered[1].trim())
+      listItems.push((ordered[1] ?? '').trim())
       continue
     }
 
@@ -156,7 +159,7 @@ export function markdownToHtml(markdown?: string): string {
         flushList()
         listType = 'ul'
       }
-      listItems.push(unordered[1].trim())
+      listItems.push((unordered[1] ?? '').trim())
       continue
     }
 
