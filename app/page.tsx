@@ -7,7 +7,7 @@ import ReviewCard from '@/components/ReviewCard'
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Create Luxury Watch | Timeless Craftsmanship',
+  title: 'Maison Vireaux | Timeless Craftsmanship',
   description:
     'Discover an exquisite collection of luxury timepieces, curated collections, and verified customer reviews.',
 }
